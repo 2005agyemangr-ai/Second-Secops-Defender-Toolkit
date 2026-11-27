@@ -1,0 +1,6 @@
+# One host[:port] per line. Only list hosts you own or may test.
+# Public demo endpoints that exist for testing TLS tooling:
+example.com
+expired.badssl.com
+self-signed.badssl.com
+tls-v1-0.badssl.com:1010
