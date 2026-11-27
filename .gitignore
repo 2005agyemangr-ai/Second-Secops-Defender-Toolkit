@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+!03-detection-rule-engine/samples/*.log
+report.json
+alerts.json
+findings.json
+domains.txt
+.DS_Store
