@@ -1,0 +1,17 @@
+From: "PayPal Support" <security-alert@paypa1-secure-login.top>
+To: victim@example.org
+Reply-To: helpdesk.recovery@example-freemail.com
+Return-Path: <bounce@mailer.badhost.example>
+Subject: URGENT: Account suspended - verify your account immediately
+Date: Mon, 23 Nov 2026 08:14:02 +0000
+Message-ID: <fake123@paypa1-secure-login.top>
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=paypa1-secure-login.top; dkim=none; dmarc=fail header.from=paypa1-secure-login.top
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear customer, we detected unusual activity. Your account is suspended.</p>
+<p>Please confirm your identity within 24 hours:
+<a href="http://192.0.2.45/paypal/login.php">https://www.paypal.com/verify</a></p>
+<p>Or use this link: http://bit.ly/3fakeLink</p>
+</body></html>

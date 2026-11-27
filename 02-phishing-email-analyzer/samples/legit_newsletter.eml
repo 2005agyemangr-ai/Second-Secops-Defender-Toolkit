@@ -1,0 +1,12 @@
+From: "Example Weekly" <news@example.org>
+To: reader@example.net
+Return-Path: <news@example.org>
+Subject: Your weekly digest
+Date: Mon, 23 Nov 2026 07:00:00 +0000
+Message-ID: <digest-0042@example.org>
+Authentication-Results: mx.example.net; spf=pass smtp.mailfrom=example.org; dkim=pass header.d=example.org; dmarc=pass header.from=example.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hello! Here is this week's reading list.
+Read more at https://example.org/weekly/42
