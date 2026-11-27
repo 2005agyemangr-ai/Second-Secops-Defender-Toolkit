@@ -1,0 +1,32 @@
+[
+  {
+    "id": "DET-001", "name": "SSH brute-force attempt", "severity": "high",
+    "mitre": ["T1110.001"], "type": "threshold",
+    "event": "ssh_failed_login", "group_by": "ip", "threshold": 5, "window": 60
+  },
+  {
+    "id": "DET-002", "name": "SSH username enumeration", "severity": "medium",
+    "mitre": ["T1087"], "type": "threshold",
+    "event": "ssh_invalid_user", "group_by": "ip", "threshold": 3, "window": 60
+  },
+  {
+    "id": "DET-003", "name": "Successful login after repeated failures", "severity": "critical",
+    "mitre": ["T1110", "T1078"], "type": "sequence",
+    "first": "ssh_failed_login", "then": "ssh_login_success",
+    "group_by": "ip", "min_count": 3, "window": 600
+  },
+  {
+    "id": "DET-004", "name": "Direct root SSH login", "severity": "high",
+    "mitre": ["T1078"], "type": "match",
+    "event": "ssh_login_success", "where": {"user": "root"}
+  },
+  {
+    "id": "DET-005", "name": "New local account created", "severity": "medium",
+    "mitre": ["T1136.001"], "type": "match", "event": "user_created"
+  },
+  {
+    "id": "DET-006", "name": "Root shell spawned via sudo", "severity": "medium",
+    "mitre": ["T1548.003"], "type": "match",
+    "event": "sudo_command", "where_regex": {"command": "(/bin/(ba)?sh|/usr/bin/su\\b|su -)"}
+  }
+]
