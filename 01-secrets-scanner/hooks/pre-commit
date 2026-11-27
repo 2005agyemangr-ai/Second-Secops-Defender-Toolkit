@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blocks commits that contain likely secrets. Install with:
+#   cp 01-secrets-scanner/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+ROOT="$(git rev-parse --show-toplevel)"
+python3 "$ROOT/01-secrets-scanner/secret_scan.py" --staged
+STATUS=$?
+if [ $STATUS -ne 0 ]; then
+  echo "Commit blocked: remove the secret(s) (and rotate them!) or mark false positives with 'nosecret'." >&2
+fi
+exit $STATUS
