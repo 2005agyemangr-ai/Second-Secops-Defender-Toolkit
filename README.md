@@ -1,5 +1,5 @@
 # secops-defender-toolkit
-
+![CI](https://github.com/2005agyemangr-ai/Second-Secops-Defender-Toolkit/actions/workflows/ci.yml/badge.svg)
 Five self-contained, **standard-library-only** Python projects for defensive security: from preventing leaks, to triaging phishing, detecting attacks, hardening hosts and monitoring TLS. Each project has its own README, sample data and unit tests.
 
 | # | Project | What it does |
