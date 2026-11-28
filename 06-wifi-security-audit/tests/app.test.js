@@ -11,6 +11,11 @@ test("normalizes open, WEP, WPA2 and WPA3 modes", () => {
   assert.equal(api.normalizeSecurity("WPA3-Personal"), "WPA3");
 });
 
+test("normalizes enterprise authentication before WPA2", () => {
+  assert.equal(api.normalizeSecurity("WPA2-Enterprise 802.1X"), "WPA2-Enterprise");
+  assert.equal(api.normalizeSecurity("Enterprise WPA2"), "WPA2-Enterprise");
+});
+
 test("flags open and WEP networks as critical", () => {
   assert.equal(api.assessNetwork({ ssid: "demo", security: "open" }).risk, "Critical");
   assert.equal(api.assessNetwork({ ssid: "legacy", security: "WEP" }).risk, "Critical");

@@ -5,10 +5,11 @@
     const text = String(value || "").trim().toLowerCase();
     if (!text || text.includes("open")) return "Open";
     if (text.includes("wep")) return "WEP";
+    if (text.includes("802.1x") || text.includes("enterprise")) return "WPA2-Enterprise";
     if (text.includes("wpa3")) return "WPA3";
+    if (text.includes("wpa2") && text.includes("enterprise")) return "WPA2-Enterprise";
     if (text.includes("wpa2")) return "WPA2";
     if (text.includes("wpa")) return "WPA";
-    if (text.includes("enterprise") && text.includes("802")) return "WPA2-Enterprise";
     return "Unknown";
   }
 
@@ -172,10 +173,15 @@
   }));
   document.getElementById("theme-toggle").addEventListener("click", () => document.body.classList.toggle("light"));
   document.getElementById("load-sample").addEventListener("click", async () => {
-    const response = await fetch("sample.json");
-    networks = normalizeImport(await response.text(), "sample.json");
-    statusEl.textContent = "Loaded fictional sample data.";
-    render();
+    try {
+      const response = await fetch("sample.json");
+      if (!response.ok) throw new Error(`Could not load sample (${response.status})`);
+      networks = normalizeImport(await response.text(), "sample.json");
+      statusEl.textContent = "Loaded fictional sample data.";
+      render();
+    } catch (err) {
+      statusEl.textContent = `Sample error: ${err.message}`;
+    }
   });
   downloadEl.addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(createReport(networks), null, 2)], { type: "application/json" });
