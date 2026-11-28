@@ -16,3 +16,9 @@ The parser accepts common field aliases such as `name`, `mac`, `encryption`, `pr
 
 ## Safety
 Only import data from networks you own or have explicit written authorization to assess. Findings are a dashboarding aid, not a guarantee of security posture.
+
+## GitHub Pages
+1. Open repository **Settings > Pages**.
+2. Set **Source** to **GitHub Actions**.
+3. Open the repository's Actions page and run **Deploy Wi-Fi security dashboard** manually.
+4. The public URL will be shown in the deployment environment.
