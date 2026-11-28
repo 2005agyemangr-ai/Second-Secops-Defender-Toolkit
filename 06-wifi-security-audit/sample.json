@@ -1,0 +1,8 @@
+{
+  "networks": [
+    {"ssid":"Office-Secure","bssid":"02:00:5E:10:00:01","security":"WPA3","band":"5 GHz","signal":-42},
+    {"ssid":"Guest-Legacy","bssid":"02:00:5E:10:00:02","security":"WPA","band":"2.4 GHz","signal":-67},
+    {"ssid":"Open-Demo","bssid":"02:00:5E:10:00:03","security":"Open","band":"2.4 GHz","signal":-72},
+    {"ssid":"Office-Secure","bssid":"02:00:5E:10:00:04","security":"WPA3","band":"6 GHz","signal":-55}
+  ]
+}

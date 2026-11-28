@@ -1,6 +1,6 @@
 # secops-defender-toolkit
 ![CI](https://github.com/2005agyemangr-ai/Second-Secops-Defender-Toolkit/actions/workflows/ci.yml/badge.svg)
-Five self-contained, **standard-library-only** Python projects for defensive security: from preventing leaks, to triaging phishing, detecting attacks, hardening hosts and monitoring TLS. Each project has its own README, sample data and unit tests.
+Six self-contained defensive security projects: five standard-library Python tools and a framework-free Wi-Fi security audit dashboard. Each project has its own README and test coverage where applicable.
 
 | # | Project | What it does |
 |---|---|---|
@@ -9,6 +9,7 @@ Five self-contained, **standard-library-only** Python projects for defensive sec
 | 03 | [`detection-rule-engine`](03-detection-rule-engine) | Runs JSON detection rules on auth logs with MITRE ATT&CK tags |
 | 04 | [`linux-hardening-auditor`](04-linux-hardening-auditor) | Read-only CIS-style audit with a weighted score |
 | 05 | [`tls-certificate-monitor`](05-tls-certificate-monitor) | Tracks certificate expiry and weak TLS configuration |
+| 06 | [`wifi-security-audit`](06-wifi-security-audit) | Imports authorized Wi-Fi scan exports and builds a privacy-preserving remediation dashboard |
 
 ## Quick start
 ```bash
