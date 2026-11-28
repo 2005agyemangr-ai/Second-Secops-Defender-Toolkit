@@ -90,6 +90,16 @@ def check_sysctl(a):
 
 
 def check_perms(a):
+    if os.name != "posix":
+        for cid, title, p, maxmode, sev in (
+            ("FIL-01", "/etc/passwd mode <= 644", "/etc/passwd", 0o644, "medium"),
+            ("FIL-02", "/etc/shadow mode <= 640", "/etc/shadow", 0o640, "high"),
+            ("FIL-03", "/etc/gshadow mode <= 640", "/etc/gshadow", 0o640, "high"),
+            ("FIL-04", "sshd_config mode <= 644", "/etc/ssh/sshd_config", 0o644, "medium"),
+        ):
+            a.add(cid, title, "SKIP", sev, f"{p} permission check unavailable on Windows")
+        return
+
     specs = [("FIL-01", "/etc/passwd mode <= 644", "/etc/passwd", 0o644, "medium"),
              ("FIL-02", "/etc/shadow mode <= 640", "/etc/shadow", 0o640, "high"),
              ("FIL-03", "/etc/gshadow mode <= 640", "/etc/gshadow", 0o640, "high"),

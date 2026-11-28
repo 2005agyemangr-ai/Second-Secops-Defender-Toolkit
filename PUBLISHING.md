@@ -20,5 +20,5 @@ feat(02): phishing email analyzer with defanged IOC output
 feat(03): sigma-style detection rule engine with ATT&CK tags
 feat(04): read-only linux hardening auditor
 feat(05): tls certificate and protocol monitor
-ci: run tests on py3.9-3.12 and self-scan for secrets
+ci: run tests on py3.10-3.13 and self-scan for secrets
 ```

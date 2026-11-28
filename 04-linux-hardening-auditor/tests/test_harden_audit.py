@@ -46,6 +46,7 @@ class AuditTests(unittest.TestCase):
             r = ha.run_audit(d)
             self.assertEqual(ha.score(r), 100, [x for x in r if x["status"] == "FAIL"])
 
+    @unittest.skipUnless(os.name == "posix", "POSIX file modes are not available on Windows")
     def test_loose_shadow_permissions_fail(self):
         with tempfile.TemporaryDirectory() as d:
             write(d, "etc/shadow", "root:$6$x:1:::::\n", 0o644)
