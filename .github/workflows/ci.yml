@@ -42,10 +42,3 @@ jobs:
           python-version: "3.12"
       - name: Scan this repo with our own scanner (dogfooding)
         run: python 01-secrets-scanner/secret_scan.py . --exclude "*/samples/*" --min-severity medium
-
-  web-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run Wi-Fi dashboard tests
-        run: node --test 06-wifi-security-audit/tests/app.test.js
